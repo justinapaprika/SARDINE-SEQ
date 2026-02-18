@@ -34,6 +34,7 @@ Run the script:
 ./Sardine_ANGSD_QC.sh 
 ```
 
+Run plotQC.R:
 ```bash
 module load R/4.4.2-gfbf-2024a
 Rscript plotQC.R prefix=SardineQC bams=bams
