@@ -20,7 +20,7 @@ TODO="-doQsDist 1 -doDepth 1 -doCounts 1 -dumpCounts 2"
 
 #Load module
 module --quiet purge
-module load angsd/0.935-GCC-10.3.0
+module load angsd/0.940-GCC-11.2.0
 
 #Number of threads
 Threads="12"
