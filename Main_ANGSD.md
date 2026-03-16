@@ -34,6 +34,6 @@ Run the analyses for each scaffold, named in the list Scaffolds:
 ```bash
 cat Scaffolds | while read i; 
 do echo ${i}; 
-Sardine_ANGSD_main.sh ${i}; 
+sbatch Sardine_ANGSD_main.sh ${i}; 
 done
 ```
