@@ -5,11 +5,13 @@ Run PCAngsd on the beagle files:
 ```bash
 module load PCAngsd/1.36.4-gfbf-2025a
 
-pcangsd -b ../Main_ANGSD/SardineANGSD_01.beagle.gz --snp-weights --selection --sites-save \
--o scaffold01.pcangsd -t 8 > PCAngsd.log
-#Repeat for every scaffold, this is pretty quick
+pcangsd -b ../Main_ANGSD/SardineANGSD_01.beagle.gz --snp-weights \
+--selection --sites-save \
+-o scaffold01.pcangsd -t 8
+#Repeat for every scaffold
 ```
-Then use output (covariance matrix) from PCAngsd and export it to generate PCA plot in RStudio (this code was adapted from Kersten):
+
+Copy output (covariance matrix) from PCAngsd and export it to generate PCA plot in RStudio:
 ```R
 library(ggplot2)
 library(ggrepel)
