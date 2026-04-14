@@ -92,14 +92,13 @@ Plotting the LD decay, using the first three scaffolds:
 ```bash
 nano ld_files
 """
-List of ld files
 SardineANGSD_01.ld.gz
 SardineANGSD_02.ld.gz
 SardineANGSD_03.ld.gz
 """
 module load R/4.5.0-container
 
-Rscript --vanilla --slave ngsLD/scripts/fit_LDdecay.R --header --max_kb_dist=100 --fit_boot=100 \
+Rscript --vanilla --slave ngsLD/scripts/fit_LDdecay.R --max_kb_dist=100 --fit_boot=100 \
 --fit_level=20 --plot_data --plot_scale 3 \
 --ld_files ld_files.list --out LD_decay_plot.pdf 
 #seed 70001
