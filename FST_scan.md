@@ -25,10 +25,10 @@ angsd -b cluster2 \
 -minInd 38 -snp_pval 1e-6 -uniqueOnly 1 -remove_bads 1 -only_proper_pairs 1 
 
 #Change -minInd to be 0.7-0.8xN for each population!
-#Scaffold 4: pop1 - 16 (22), pop2 - 38 (52) --> 74
-#Scaffold 7: pop1 - 40 (53), pop2 - 15 (21) --> 74
-#Scaffold 14: pop1 - 9 (12), pop2 - 25 (34) --> 46
-#Scaffold 22: pop1 - 12 (16), pop2 - 17 (23) --> 39
+#Scaffold 4: pop1 - 16 (out of 22), pop2 - 38 (out of 52) --> 74 total
+#Scaffold 7: pop1 - 40 (out of 53), pop2 - 15 (out of 21) --> 74 total
+#Scaffold 14: pop1 - 9 (out of 12), pop2 - 25 (out of 34) --> 46 total
+#Scaffold 22: pop1 - 12 (out of 16), pop2 - 17 (out of 23) --> 39 total
 
 """Folded spectra
 If you don't have the ancestral state, you can instead estimate the folded SFS. This is done by supplying the -anc with the reference genome and applying -fold 1 to realSFS."""
@@ -53,7 +53,7 @@ realSFS fst stats2 here.fst.idx -win 10000 -step 5000 > pop1_pop2_04.10kbsliding
 #nSites - 07: 1290510
 #nSites - 14: 798903
 #nSites - 22: 811069
-#No difference on the plot with different window sizes --> Might be due to the total size still doesn't change
+
 ```
 
 Copy output (.fst file) and export it to generate Manhattan plot in RStudio:
