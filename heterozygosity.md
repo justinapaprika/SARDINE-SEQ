@@ -34,8 +34,8 @@ This goes relatively fast per sample!
 #Make sure subdirectory exists, makes it easier to coordinate
 mkdir pop1_heterozygosity
 
-#This is run in subdirectory scaffold04
-cat pop1 | while read i;
+#This is run in subdirectory scaffold04, cluster1 is the same file as in FST_scan.md
+cat cluster1 | while read i;
 do echo ${i}; 
 ../calculate_heterozygosity.sh ${i}; 
 done
