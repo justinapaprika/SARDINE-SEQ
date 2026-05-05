@@ -36,11 +36,11 @@ nano LD_pruning.sh
 
 Script for pruning, LD_pruning.sh:
 ```bash
-#load modules and export path to run prune_graph easily
+#Load modules and export path to run prune_graph easily
 module load Rust/1.88.0-GCCcore-14.3.0
 export PATH=/cluster/projects/nn9244k/for_justina/LD_pruning/prune_graph/target/release:$PATH
 
-#unzip ld and beagle files
+#Unzip ld and beagle files
 gunzip SardineANGSD_${1}.ld.gz
 gunzip SardineANGSD_${1}.beagle.gz
 
@@ -58,7 +58,7 @@ sed 's/\:/\_/g' SardineANGSD_${1}.unlinked.pos > SardineANGSD_${1}.unlinked.edit
 #Extract SNPs that passed filtering from beagle file
 LANG=C fgrep -w -f SardineANGSD_${1}.unlinked.edit.pos SardineANGSD_${1}.beagle.edit > tmp_${1}
 
-#Combine header of beagle file and the SNPs to make a final file that can be used in PCAngsd
+#Combine header of original beagle file and the extracted SNPs to make a final file
 head -1 SardineANGSD_${1}.beagle | cat - tmp_${1} > SardineANGSD_${1}.beagle.ldpruned
 gzip SardineANGSD_${1}.beagle.ldpruned
 
@@ -75,27 +75,30 @@ cat remaining_scaffolds | while read i; do echo ${i}; sbatch LD_pruning.sh ${i};
 
 Combine all scaffolds after pruning
 ```bash
-#create new file with header
+#Create new file with header
 cat SardineANGSD_01.beagle.ldpruned.gz > SardineANGSD_All.beagle.ldpruned
 
-#append the remaining files
+#Append the remaining files
 for i in 02 03 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 23 24; 
 do zcat SardineANGSD_${i}.beagle.ldpruned.gz | tail -n +2 >> SardineANGSD_All.beagle.ldpruned; 
 done
 
-#compress file and confirm the number of sites
+#Compress file and confirm the number of sites
 gzip SardineANGSD_All.beagle.ldpruned
 zcat SardineANGSD_All.beagle.ldpruned.gz | tail -n +2 | wc -l
 ```
 
 Plotting the LD decay, using the first three scaffolds:
 ```bash
-nano ld_files
-"""
+nano ld_files.list
+
+""" 
 SardineANGSD_01.ld.gz
 SardineANGSD_02.ld.gz
 SardineANGSD_03.ld.gz
 """
+
+#After creating the ld_files.list, run the script
 module load R/4.5.0-container
 
 Rscript --vanilla --slave ngsLD/scripts/fit_LDdecay.R --max_kb_dist=100 --fit_boot=100 \
