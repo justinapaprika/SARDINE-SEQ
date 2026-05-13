@@ -50,7 +50,7 @@ for f in *.est.ml; do
 done
 
 ```
-For the remaining scaffolds, I can just calculate individual heterozygosity for all 75 individuals in bams.good. Then I choose later on how to group this for plotting.
+For the remaining scaffolds, I can just calculate individual heterozygosity for all 75 individuals in bams.good. Then I group based on biogreographic location.
 
 ```bash
 module load angsd/0.940-GCC-14.2.0
