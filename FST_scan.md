@@ -67,7 +67,7 @@ angsd sites index sites.txt #index sites for fast searching!
 
 angsd -b ${biogeographic_population} \
 -anc /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta \
--sites sites.txt -out ${biogeographic_population} -doSaf 1 -GL 1 -doMajorMinor 1 -minMapQ 30 -minQ 30 -uniqueOnly 1 -remove_bads 1 \ -only_proper_pairs 1 -baq 2
+-sites sites.txt -out ${biogeographic_population} -doSaf 1 -GL 1 -doMajorMinor 1 -minMapQ 30 -minQ 30 \ -uniqueOnly 1 -remove_bads 1 -only_proper_pairs 1 -baq 2
 
 #Optimization of the .saf files, will estimate the Site frequency spectrum (SFS)
 realSFS -fold 1 -maxIter 5000 -tole 1e-6 -seed 2 pop1.saf.idx pop2.saf.idx > pop1.pop2.folded.sfs.ml
