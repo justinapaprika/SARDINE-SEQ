@@ -55,7 +55,7 @@ module load angsd/0.940-GCC-14.2.0
 angsd -b ${biogeographic_population} \
 -ref /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta \
 -anc /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta \
--r Scaffolds -out ${biogeographic_population} -doSaf 1 -GL 1 -doMajorMinor 1 -minMapQ 30 -minQ 30 \ -uniqueOnly 1 -remove_bads 1 -only_proper_pairs 1 -baq 2
+-rf Scaffolds -out ${biogeographic_population} -doSaf 1 -GL 1 -doMajorMinor 1 -minMapQ 30 -minQ 30 \ -uniqueOnly 1 -remove_bads 1 -only_proper_pairs 1 -baq 2
 ```
 Then use the following code to calculate pairwise FST between populations; Namibia, West, Southwest, South and East.
 
