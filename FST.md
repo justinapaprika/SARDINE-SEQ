@@ -13,13 +13,13 @@ module load angsd/0.940-GCC-14.2.0
 angsd -b cluster1 \
 -ref /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta \
 -anc /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta \
--r JBIEKB010000004.1 -out pop1 -doSaf 1 -GL 1 -doMajorMinor 1 -minMapQ 30 -minQ 30 \
+-r JBIEKB010000004.1 -out pop1 -doSaf 1 -GL 1 -doMajorMinor 1 -doMaf 1 -minMapQ 30 -minQ 30 \
 -minInd 16 -uniqueOnly 1 -remove_bads 1 -only_proper_pairs 1 -baq 2
 
 angsd -b cluster2 \
 -ref /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta \
 -anc /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta \
--r JBIEKB010000004.1 -out pop2 -doSaf 1 -GL 1 -doMajorMinor 1 -minMapQ 30 -minQ 30 \
+-r JBIEKB010000004.1 -out pop2 -doSaf 1 -GL 1 -doMajorMinor 1 -doMaf 1 -minMapQ 30 -minQ 30 \
 -minInd 38 -uniqueOnly 1 -remove_bads 1 -only_proper_pairs 1 -baq 2
 
 """Change -minInd to be 0.7-0.8xN for each population!"""
