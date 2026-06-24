@@ -34,3 +34,18 @@ angsd sites index sites_all_20_scaffolds.txt
 ```
 
 This seperates the scaffold number and site into two seperate values in a tab seperated file, as needed for ANGSD. I then have the file sites.txt containing the sites.
+
+Subset of sites which are present in the genomic regions of higher FST on scaffold 04, 07, 14 and 22. Use this to re-run heterozygosity and PCA.
+
+```bash
+awk '$2 >= 7000000 && $2 <= 8050000' sites_04.txt > subset_04.txt
+awk '$2 >= 100000 && $2 <= 3200000' sites_07.txt > subset_07.txt
+awk '$2 >= 29175000 && $2 <= 30825000' sites_14.txt > subset_14.txt
+awk '$2 >= 23500000 && $2 <= 25525000' sites_22.txt > subset_22.txt
+
+module load angsd/0.940-GCC-14.2.0
+angsd sites index subset_04.txt
+angsd sites index subset_07.txt
+angsd sites index subset_14.txt
+angsd sites index subset_22.txt
+```
