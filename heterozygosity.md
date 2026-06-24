@@ -7,7 +7,7 @@ nano calculate_heterozygosity.sh
 ```
 
 ## Calculation of heterozygosity for scaffold 04, 07, 14 and 22
-Essentially I re-use the manually selected populations from the FST, as I do not want to manually go through again when plotting.:P 
+Essentially I re-use the manually selected populations from the FST, as I do not want to manually go through again when plotting.:P The example shows scaffold 04.
 
 Calculation of heterozygosity:
 ```bash
@@ -20,7 +20,7 @@ sample_name=$(echo ${1} | cut -d'/' -f4 | cut -d'.' -f1)
 angsd -i ${1} \
 -ref /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta \
 -anc /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta \ 
--r JBIEKB010000004.1 -sites sites_04.txt -out ${2}_heterozygosity/${sample_name} -doSaf 1 -GL 1
+-r JBIEKB010000004.1 -sites subset_04.txt -out ${2}_heterozygosity/${sample_name} -doSaf 1 -GL 1
 
 echo "SAF calculated"
 
