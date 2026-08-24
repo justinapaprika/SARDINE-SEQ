@@ -26,7 +26,7 @@ module load angsd/0.940-GCC-11.2.0
 Threads="12"
 
 #Uses only the first scaffold (this is also the largest scaffold)
-angsd -b bams -GL 1 $FILTERS $TODO -P ${Threads} -ref /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta -r JBIEKB010000001.1: -out SardineQC
+angsd -b bams -GL 1 $FILTERS $TODO -P ${Threads} -ref /cluster/projects/nn9244k/databases/sardines/GCA_044707015.1_SsagS4_hap1_genomic.fasta -r JBIEKB010000001.1 -out SardineQC
 ```
 
 Run the script:
